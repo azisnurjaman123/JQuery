@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Alumni TKR</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      background-color: #34495e;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      padding: 20px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      max-width: 400px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    .btn-edit {
+      background-color: #f39c12;
+      color: #fff;
+      border: none;
+      padding: 5px;
+      cursor: pointer;
+    }
+    .btn-hapus {
+      background-color: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Web Alumni Jurusan TKR</h1>
+  <p>Teknik Kendaraan Ringan</p>
+</header>
+
+<nav>
+  <a href="#">Beranda</a>
+  <a href="#form">Pendaftaran Alumni</a>
+  <a href="#data">Data Alumni</a>
+</nav>
+
+<div class="container">
+
+  <h2 id="form">Form Pendaftaran Alumni</h2>
+  <form id="formAlumni">
+    <input type="hidden" id="editIndex">
+    <input type="text" id="nama" placeholder="Nama Lengkap">
+    <input type="text" id="tahun" placeholder="Tahun Lulus">
+    <button type="submit" id="btnSimpan">Simpan Data</button>
+  </form>
+
+  <h2 id="data">Data Alumni TKR</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Tahun Lulus</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="tabelAlumni">
+      <tr>
+        <td>Ahmad Fauzi</td>
+        <td>2020</td>
+        <td>
+          <button class="btn-edit">Edit</button>
+          <button class="btn-hapus">Hapus</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<script>
+$(document).ready(function () {
+  var barisEdit = null;
+
+  $("#formAlumni").submit(function (e) {
+    e.preventDefault();
+
+    var nama = $("#nama").val();
+    var tahun = $("#tahun").val();
+
+    if (nama === "" || tahun === "") {
+      alert("Semua data harus diisi!");
+      return;
+    }
+
+    if (barisEdit === null) {
+      var row = `
+        <tr>
+          <td>${nama}</td>
+          <td>${tahun}</td>
+          <td>
+            <button class="btn-edit">Edit</button>
+            <button class="btn-hapus">Hapus</button>
+          </td>
+        </tr>`;
+      $("#tabelAlumni").append(row);
+    } else {
+      barisEdit.find("td:eq(0)").text(nama);
+      barisEdit.find("td:eq(1)").text(tahun);
+      barisEdit = null;
+      $("#btnSimpan").text("Simpan Data");
+    }
+
+    $("#nama").val("");
+    $("#tahun").val("");
+  });
+
+  $(document).on("click", ".btn-hapus", function () {
+    if (confirm("Yakin ingin menghapus data?")) {
+      $(this).closest("tr").remove();
+    }
+  });
+
+  $(document).on("click", ".btn-edit", function () {
+    barisEdit = $(this).closest("tr");
+    $("#nama").val(barisEdit.find("td:eq(0)").text());
+    $("#tahun").val(barisEdit.find("td:eq(1)").text());
+    $("#btnSimpan").text("Update Data");
+  });
+});
+</script>
+
+</body>
+</html>
